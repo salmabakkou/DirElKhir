@@ -105,35 +105,44 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-2xl bg-red-600 px-6 py-12 text-white shadow-lg">
-        <div className="absolute inset-0 bg-red-900/20"></div>
-        <div className="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-100">
-              Plateforme pilote · Maroc
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-red-600/80 via-red-700/70 to-emerald-700/60 px-6 py-16 text-white shadow-2xl">
+        {/* Image de fond marocaine */}
+        <div 
+          className="absolute inset-0 opacity-30 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/morocco.jpg')"
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/20 to-transparent"></div>
+        
+        <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-100">
+              Solidarité Marocaine · Entraide Locale
             </p>
-            <h1 className="mt-2 text-2xl font-bold md:text-3xl">
-              L&apos;entraide de quartier, de Tanger à Lagouira
+            <h1 className="mt-3 text-3xl font-bold md:text-4xl lg:text-5xl leading-tight">
+              L&apos;entraide de quartier,<br />
+              <span className="text-emerald-200">de Tanger à Lagouira</span>
             </h1>
-            <p className="mt-3 max-w-xl text-sm md:text-base text-emerald-50">
+            <p className="mt-4 text-base md:text-lg text-emerald-50 leading-relaxed">
               Publiez un besoin réel, mobilisez vos voisins et commerçants,
-              coordonnez l&apos;entraide dans votre ville.
+              coordonnez l&apos;entraide dans votre ville. Ensemble, faisons la différence.
             </p>
           </div>
-          <div className="flex flex-col items-start gap-2 text-sm md:items-end">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium">
+          <div className="flex flex-col items-start gap-4 text-sm md:items-end">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm px-4 py-2 text-xs font-medium">
               <Flame className="size-4 text-red-200" />
               <span>Plateforme pilote Dir-Khir</span>
             </div>
-            <p className="text-emerald-100">
+            <p className="text-emerald-100 font-medium">
               {activeNeedsCount} besoins ouverts en ce moment.
             </p>
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <Link
                 href="/proposer-un-besoin"
                 className={cn(
                   buttonVariants({ variant: "default", size: "sm" }),
-                  "bg-white text-emerald-800 hover:bg-emerald-50",
+                  "bg-white text-emerald-800 hover:bg-emerald-50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 font-semibold px-6",
                 )}
               >
                 Proposer un besoin
@@ -142,7 +151,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 href="/mon-espace"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "border-white/60 bg-transparent text-white hover:bg-white/10",
+                  "border-white/60 bg-transparent text-white hover:bg-white/10 backdrop-blur-sm font-semibold px-6",
                 )}
               >
                 Mon espace
