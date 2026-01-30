@@ -1,0 +1,1 @@
+ALTER TABLE "needs" ADD COLUMN "max_participants" integer;
